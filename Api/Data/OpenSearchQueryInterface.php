@@ -15,6 +15,8 @@ interface OpenSearchQueryInterface
 {
     /**
      * Get Magento version
+     *
+     * @return string|null
      */
     public function getMagentoVersion(): ?string;
 
@@ -27,6 +29,8 @@ interface OpenSearchQueryInterface
 
     /**
      * Get a frontend type
+     *
+     * @return string|null
      */
     public function getFrontendType(): ?string;
 
@@ -40,7 +44,7 @@ interface OpenSearchQueryInterface
     /**
      * Get vertical types
      *
-     * @return null|string
+     * @return string|null
      */
     public function getVerticalTypes(): ?string;
 
@@ -52,6 +56,8 @@ interface OpenSearchQueryInterface
     public function setVerticalTypes(string $verticalTypes): OpenSearchQueryInterface;
     /**
      * Get customer focus
+     *
+     * @return string|null
      */
     public function getCustomerFocus(): ?string;
 
@@ -64,6 +70,8 @@ interface OpenSearchQueryInterface
 
     /**
      * Get regional focus
+     *
+     * @return string|null
      */
     public function getRegionalFocus(): ?string;
 
@@ -76,6 +84,8 @@ interface OpenSearchQueryInterface
 
     /**
      * Get hosting stack
+     *
+     * @return string|null
      */
     public function getHostingStack(): ?string;
 
@@ -88,6 +98,8 @@ interface OpenSearchQueryInterface
 
     /**
      * Get country ID
+     *
+     * @return string|null
      */
     public function getCountryId(): ?string;
 
@@ -128,6 +140,8 @@ interface OpenSearchQueryInterface
 
     /**
      * Get updated at timestamp
+     *
+     * @return string|null
      */
     public function getUpdatedAt(): ?string;
 
