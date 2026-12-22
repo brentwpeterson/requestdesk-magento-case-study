@@ -120,4 +120,11 @@
             <argument name="client" xsi:type="object" shared="false">Magento\Framework\HTTP\Client\Curl</argument>
         </arguments>
     </type>
+    <!-- Console discovery must not load country collections or open a database connection. -->
+    <type name="RequestDesk\CaseStudy\Console\Command\Migrate">
+        <arguments>
+            <argument name="studies" xsi:type="object">RequestDesk\CaseStudy\Api\CaseStudyRepositoryInterface\Proxy</argument>
+            <argument name="article" xsi:type="object">RequestDesk\CaseStudy\Model\Article\Proxy</argument>
+        </arguments>
+    </type>
 </config>
