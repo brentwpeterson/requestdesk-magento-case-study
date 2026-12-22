@@ -20,6 +20,32 @@ use RequestDesk\CaseStudy\Model\ResourceModel\CaseStudy\CollectionFactory;
  */
 class CaseStudyList
 {
+    public function editorialCount(): int
+    {
+        if ($this->appliedFilters->hasAny()) {
+            return 0;
+        }
+        $query = $this->article->editorial()->reset('columns')->columns(new Expression('COUNT(*)'));
+        return (int) $this->resourceConnection->getConnection()->fetchOne($query);
+    }
+
+    /** Blog-only posts have no member facets. Fill the remaining slots after member cards. */
+    public function page(Collection $members, int $page, int $size): array
+    {
+        $offset = ($page - 1) * $size;
+        $count = (int) $members->getSize();
+        $items = $offset < $count ? array_values($members->getItems()) : [];
+        if (count($items) >= $size || $this->appliedFilters->hasAny()) {
+            return $items;
+        }
+        $query = $this->article->editorial()->order(['p.created_at DESC', 'p.post_id DESC'])
+            ->limit($size - count($items), max(0, $offset - $count));
+        foreach ($this->resourceConnection->getConnection()->fetchAll($query) as $row) {
+            $items[] = new \Magento\Framework\DataObject($row);
+        }
+        return $items;
+    }
+
     /** @var string */
     private const ENTITY_TABLE = 'qoliber_casestudy_entity';
 

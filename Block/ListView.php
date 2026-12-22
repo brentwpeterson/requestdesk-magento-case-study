@@ -45,11 +45,13 @@ class ListView extends Template
     /**
      * Get the case studies on the current page
      *
-     * @return \RequestDesk\CaseStudy\Model\CaseStudy[]
+     * @return \Magento\Framework\DataObject[]
      */
     public function getCaseStudies(): array
     {
-        return array_values($this->getCollection()->getItems());
+        return $this->caseStudyList->page(
+            $this->getCollection(), $this->getCurrentPage(), $this->config->getPageSize()
+        );
     }
 
     /**
@@ -89,7 +91,7 @@ class ListView extends Template
      */
     public function getTotalCount(): int
     {
-        return (int) $this->getCollection()->getSize();
+        return (int) $this->getCollection()->getSize() + $this->caseStudyList->editorialCount();
     }
 
     /**
@@ -109,7 +111,7 @@ class ListView extends Template
      */
     public function getPageCount(): int
     {
-        return (int) $this->getCollection()->getLastPageNumber();
+        return (int) ceil($this->getTotalCount() / max(1, $this->config->getPageSize()));
     }
 
     /**

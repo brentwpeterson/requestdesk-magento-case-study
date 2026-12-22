@@ -104,6 +104,29 @@ class Article
         return $query;
     }
 
+    /** Exclude every linked article, even when its member record is hidden. */
+    public function editorial(): \Magento\Framework\DB\Select
+    {
+        $query = $this->resource->getConnection()->select()
+            ->from(['p' => $this->resource->getTableName('requestdesk_blog_post')], [
+                'post_id', 'article_key' => 'url_key', 'article_title' => 'title',
+                'article_summary' => 'short_description', 'featured_image'
+            ])
+            ->join(['pc' => $this->resource->getTableName('requestdesk_blog_category_post')],
+                'pc.post_id = p.post_id', [])
+            ->join(['cat' => $this->resource->getTableName('requestdesk_blog_category')],
+                'cat.category_id = pc.category_id', [])
+            ->joinLeft(['l' => $this->resource->getTableName(self::LINK)], 'l.post_id = p.post_id', [])
+            ->where('l.post_id IS NULL')
+            ->where('cat.url_key = ?', 'case-studies')->where('cat.status = 1')
+            ->where('p.store_id IN (?)', [0, (int) $this->manager->getStore()->getId()])
+            ->where('p.status = ?', PostInterface::STATUS_PUBLISHED);
+        if (!$this->config->isBlogEnabled()) {
+            $query->where('1=0');
+        }
+        return $query;
+    }
+
     public function find(int $id): ?array
     {
         return $this->resource->getConnection()->fetchRow($this->visible()->where('l.entity_id = ?', $id)) ?: null;

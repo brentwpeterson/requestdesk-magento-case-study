@@ -99,6 +99,9 @@ class CaseStudyPresenter
      */
     public function getImageUrl(DataObject $caseStudy, bool $thumbnail = false): string
     {
+        if ($caseStudy->getData('featured_image')) {
+            return \RequestDesk\Blog\Block\ImageUrl::resolve($caseStudy->getData('featured_image'), $this->storeManager);
+        }
         $image = (string) $caseStudy->getData('image');
         $directory = $thumbnail ? self::MEDIA_DIRECTORY . '/thumbnails' : self::MEDIA_DIRECTORY;
 
