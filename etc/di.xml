@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+/**
+ * Created by Qoliber
+ *
+ * @category    Qoliber
+ * @package     RequestDesk_CaseStudy
+ * @author      Jakub Winkler <jwinkler@qoliber.com>
+ */
+ -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="RequestDesk\CaseStudy\Api\Data\CaseStudyInterface"
+                type="RequestDesk\CaseStudy\Model\Data\CaseStudy"/>
+    <preference for="RequestDesk\CaseStudy\Api\CaseStudyRepositoryInterface"
+                type="RequestDesk\CaseStudy\Model\CaseStudyRepository"/>
+    <preference for="RequestDesk\CaseStudy\Api\Data\CaseStudySearchResultsInterface"
+                type="Magento\Framework\Api\SearchResults"/>
+    <preference for="RequestDesk\CaseStudy\Api\Data\OpenSearchQueryInterface"
+                type="RequestDesk\CaseStudy\Model\Data\OpenSearchQuery"/>
+    <preference for="RequestDesk\CaseStudy\Api\CaseStudySearchServiceInterface"
+                type="RequestDesk\CaseStudy\Service\CaseStudySearchService" />
+    <preference for="RequestDesk\CaseStudy\Api\ConfigProviderInterface"
+                type="RequestDesk\CaseStudy\Provider\ConfigProvider" />
+
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="qoliber_casestudy_list_data_source"
+                      xsi:type="string">RequestDesk\CaseStudy\Model\ResourceModel\CaseStudy\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <virtualType name="RequestDesk\CaseStudy\Model\ResourceModel\CaseStudy\Grid\Collection"
+                 type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">qoliber_casestudy_entity</argument>
+            <argument name="resourceModel"
+                      xsi:type="string">RequestDesk\CaseStudy\Model\ResourceModel\CaseStudy</argument>
+        </arguments>
+    </virtualType>
+
+    <type name="RequestDesk\CaseStudy\Api\CaseStudyRepositoryInterface">
+        <plugin name="qoliber_casestudymanager_opensearch_sync"
+                type="RequestDesk\CaseStudy\Plugin\OpenSearchProfileSync"
+        />
+
+        <plugin name="magentoassociation_casestudy_persist_store_assignment"
+                type="RequestDesk\CaseStudy\Plugin\PersistStoreAssignment"
+                sortOrder="10"/>
+    </type>
+
+
+    <!-- Keep the store view links in step with every case study save -->
+
+
+    <!-- Populate the "Visible In" field when the admin form loads -->
+    <type name="RequestDesk\CaseStudy\Model\CaseStudy\DataProvider">
+        <plugin name="magentoassociation_casestudy_store_ids_form_data"
+                type="RequestDesk\CaseStudy\Plugin\AddStoreIdsToForm"
+                sortOrder="10"/>
+    </type>
+
+    <!--
+        The filters offered on the listing. Each code is both the request parameter and the column on
+        qoliber_casestudy_entity; the option sources are Qoliber's, so the facets stay in step with the
+        values configured under Stores > Configuration > Qoliber > Case Study Manager.
+        multivalue marks the columns that hold a comma separated list rather than a single value.
+    -->
+    <type name="RequestDesk\CaseStudy\Model\Filter\FacetPool">
+        <arguments>
+            <argument name="facetDefinitions" xsi:type="array">
+                <item name="magento_version" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Magento Version</item>
+                    <item name="options" xsi:type="object">RequestDesk\CaseStudy\Model\Config\Source\MagentoVersion</item>
+                </item>
+                <item name="frontend_type" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Frontend</item>
+                    <item name="options" xsi:type="object">RequestDesk\CaseStudy\Model\Config\Source\FrontendType</item>
+                </item>
+                <item name="vertical_types" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Vertical</item>
+                    <item name="options" xsi:type="object">RequestDesk\CaseStudy\Model\Config\Source\VerticalType</item>
+                </item>
+                <item name="customer_focus" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Customer Focus</item>
+                    <item name="options" xsi:type="object">RequestDesk\CaseStudy\Model\Config\Source\CustomerFocus</item>
+                </item>
+                <item name="regional_focus" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Regional Focus</item>
+                    <item name="options" xsi:type="object">RequestDesk\CaseStudy\Model\Config\Source\RegionalFocus</item>
+                </item>
+                <item name="hosting_stack" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Hosting</item>
+                    <item name="options" xsi:type="object">RequestDesk\CaseStudy\Model\Config\Source\HostingStack</item>
+                </item>
+                <item name="integrations" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Integrations</item>
+                    <item name="options" xsi:type="object">RequestDesk\CaseStudy\Model\Config\Source\Integration</item>
+                    <item name="multivalue" xsi:type="boolean">true</item>
+                </item>
+                <item name="extension_vendors" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Extension Vendors</item>
+                    <item name="options" xsi:type="object">RequestDesk\CaseStudy\Model\Config\Source\ExtensionVendor</item>
+                    <item name="multivalue" xsi:type="boolean">true</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="requestdesk_case_study_match" xsi:type="object">RequestDesk\CaseStudy\Console\Command\Migrate</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

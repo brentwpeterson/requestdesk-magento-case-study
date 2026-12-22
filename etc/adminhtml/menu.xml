@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+/**
+ * Created by Qoliber
+ *
+ * @category    Qoliber
+ * @package     RequestDesk_CaseStudy
+ * @author      Jakub Winkler <jwinkler@qoliber.com>
+ */
+ -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="RequestDesk_CaseStudy::menu"
+             title="Case Studies"
+             module="RequestDesk_CaseStudy"
+             sortOrder="60"
+             resource="RequestDesk_CaseStudy::list"
+             parent="Magento_Backend::content" />
+
+        <add id="RequestDesk_CaseStudy::config"
+             title="Config"
+             module="RequestDesk_CaseStudy"
+             sortOrder="30"
+             action="adminhtml/system_config/edit/section/qoliber_casestudy"
+             resource="RequestDesk_CaseStudy::config"
+             parent="RequestDesk_CaseStudy::menu"/>
+
+        <add id="RequestDesk_CaseStudy::list"
+             title="Manage"
+             module="RequestDesk_CaseStudy"
+             sortOrder="40"
+             action="casestudy/CaseStudy/index"
+             resource="RequestDesk_CaseStudy::list"
+             parent="RequestDesk_CaseStudy::menu"/>
+    </menu>
+</config>

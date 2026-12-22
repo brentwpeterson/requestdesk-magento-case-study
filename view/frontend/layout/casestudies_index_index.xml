@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * @category    MagentoAssociation
+ * @package     RequestDesk_CaseStudy
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <!--
+            The Hyvä parent theme renders page.main.title from the page config title, which would duplicate the
+            heading this template already prints. Removed the same way hyva_cms_index_index.xml does it.
+        -->
+        <referenceBlock name="page.main.title" remove="true"/>
+        <referenceContainer name="content">
+            <block class="RequestDesk\CaseStudy\Block\ListView"
+                   name="casestudy.list" cacheable="false"
+                   template="RequestDesk_CaseStudy::list.phtml">
+                <block class="RequestDesk\CaseStudy\Block\Filters"
+                       name="casestudy.list.filters"
+                       as="filters"
+                       template="RequestDesk_CaseStudy::filters.phtml"/>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * @category    MagentoAssociation
+ * @package     RequestDesk_CaseStudy
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <!-- The template prints the case study title as the h1, so drop the theme's duplicate page title. -->
+        <referenceBlock name="page.main.title" remove="true"/>
+        <referenceContainer name="content">
+            <block class="RequestDesk\CaseStudy\Block\DetailView"
+                   name="casestudy.view"
+                   template="RequestDesk_CaseStudy::view.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

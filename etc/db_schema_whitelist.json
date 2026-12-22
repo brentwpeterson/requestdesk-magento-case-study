@@ -1,0 +1,75 @@
+{
+    "qoliber_casestudy_entity": {
+        "column": {
+            "entity_id": true,
+            "customer_id": true,
+            "uuid": true,
+            "position": true,
+            "is_active": true,
+            "title": true,
+            "summary": true,
+            "content": true,
+            "screenshots_list": true,
+            "store_url": true,
+            "url_key": true,
+            "image": true,
+            "meta_title": true,
+            "meta_description": true,
+            "meta_keywords": true,
+            "magento_version": true,
+            "frontend_type": true,
+            "vertical_types": true,
+            "customer_focus": true,
+            "regional_focus": true,
+            "country_id": true,
+            "extension_vendors": true,
+            "integrations": true,
+            "hosting_stack": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "QOLIBER_CASESTUDY_ENTITY_URL_KEY": true,
+            "QOLIBER_CASESTUDY_ENTITY_UUID": true,
+            "QOLIBER_CASESTUDY_ENTITY_CUSTOMER_ID_CUSTOMER_ENTITY_ENTITY_ID": true
+        }
+    },
+    "magentoassociation_casestudy_store": {
+        "column": {
+            "entity_id": true,
+            "store_id": true
+        },
+        "index": {
+            "MAGENTOASSOCIATION_CASESTUDY_STORE_STORE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_30CA9421DDFA6069554BFD10DB9300AA": true,
+            "MAGENTOASSOCIATION_CASESTUDY_STORE_STORE_ID_STORE_STORE_ID": true
+        }
+    },
+    "requestdesk_case_study_article": {
+        "column": {
+            "entity_id": true,
+            "post_id": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "RD_CASE_ARTICLE_POST": true,
+            "RD_CASE_ARTICLE_CASE_FK": true,
+            "RD_CASE_ARTICLE_POST_FK": true
+        }
+    },
+    "requestdesk_case_study_worksheet": {
+        "column": {
+            "customer_id": true,
+            "study_id": true,
+            "answers": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "RD_CASE_WORKSHEET_CUSTOMER": true
+        }
+    }
+}

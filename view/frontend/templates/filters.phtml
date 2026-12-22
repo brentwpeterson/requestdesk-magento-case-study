@@ -1,0 +1,82 @@
+<?php
+/**
+ * @category    MagentoAssociation
+ * @package     RequestDesk_CaseStudy
+ */
+
+/** @var \RequestDesk\CaseStudy\Block\Filters $block */
+/** @var \Magento\Framework\Escaper $escaper */
+
+$facets = $block->getFacets();
+
+if ($facets === []) {
+    return;
+}
+
+$activeCount = $block->getActiveFilterCount();
+?>
+<div x-data="{ open: false }" class="rounded-lg border border-gray-200 bg-white">
+    <div class="flex items-center justify-between border-b border-gray-200 p-4">
+        <h2 class="text-sm font-semibold uppercase tracking-wide text-gray-900">
+            <?= $escaper->escapeHtml(__('Filter')) ?>
+            <?php if ($activeCount > 0): ?>
+                <span class="ml-1 rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-700">
+                    <?= $escaper->escapeHtml($activeCount) ?>
+                </span>
+            <?php endif; ?>
+        </h2>
+        <div class="flex items-center gap-3">
+            <?php if ($block->hasActiveFilters()): ?>
+                <a href="<?= $escaper->escapeUrl($block->getClearUrl()) ?>"
+                   class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">
+                    <?= $escaper->escapeHtml(__('Clear all')) ?>
+                </a>
+            <?php endif; ?>
+            <button type="button"
+                    x-on:click="open = !open"
+                    class="text-xs font-semibold text-gray-600 hover:text-gray-900 lg:hidden">
+                <span x-show="!open"><?= $escaper->escapeHtml(__('Show')) ?></span>
+                <span x-show="open" x-cloak><?= $escaper->escapeHtml(__('Hide')) ?></span>
+            </button>
+        </div>
+    </div>
+
+    <div class="divide-y divide-gray-100" x-bind:class="open ? 'block' : 'hidden lg:block'">
+        <?php foreach ($facets as $code => $facet): ?>
+            <fieldset class="p-4">
+                <legend class="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                    <?= $escaper->escapeHtml($facet->getLabel()) ?>
+                </legend>
+                <?php // Divs rather than <ul>/<li>: .page-main ul li:before in the theme paints an orange
+                      // bullet on every list item and cannot be overridden by a Tailwind utility. ?>
+                <div class="space-y-1.5">
+                    <?php foreach ($block->getOptions((string) $code) as $value => $label): ?>
+                        <?php $isSelected = $block->isSelected((string) $code, (string) $value); ?>
+                        <div>
+                            <a href="<?= $escaper->escapeUrl($block->getToggleUrl((string) $code, (string) $value)) ?>"
+                               rel="nofollow"
+                               class="flex items-start gap-2 text-sm <?= $isSelected
+                                   ? 'font-semibold text-indigo-700'
+                                   : 'text-gray-600 hover:text-gray-900' ?>">
+                                <span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border
+                                             <?= $isSelected
+                                                 ? 'border-indigo-600 bg-indigo-600 text-white'
+                                                 : 'border-gray-300 bg-white' ?>"
+                                      aria-hidden="true">
+                                    <?php if ($isSelected): ?>
+                                        <svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                  d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0
+                                                     011.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z"/>
+                                        </svg>
+                                    <?php endif; ?>
+                                </span>
+                                <span><?= $escaper->escapeHtml($label) ?></span>
+                            </a>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </fieldset>
+        <?php endforeach; ?>
+    </div>
+</div>

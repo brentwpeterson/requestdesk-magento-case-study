@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+/**
+ * Created by Qoliber
+ *
+ * @category    Qoliber
+ * @package     RequestDesk_CaseStudy
+ * @author      Jakub Winkler <jwinkler@qoliber.com>
+ */
+ -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <router id="standard">
+        <route id="casestudy" frontName="casestudy">
+            <module name="RequestDesk_CaseStudy" />
+        </route>
+
+        <!--
+            Front name "case-studies" gives /case-studies for the listing. The route id is used for layout
+            handles, so they read casestudies_index_index and casestudies_view_index.
+        -->
+        <route id="casestudies" frontName="case-studies">
+            <module name="RequestDesk_CaseStudy"/>
+        </route>
+    </router>
+</config>

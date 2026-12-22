@@ -1,0 +1,10 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const context = {};
+vm.runInNewContext(fs.readFileSync(__dirname + '/../view/frontend/web/js/worksheet.js', 'utf8'), context);
+const draft = context.caseStudyDraft;
+assert.equal(draft({transcript: 'private', permissions: 'internal'}), '');
+assert.equal(draft({draft: ' Already approved. ', challenge: 'unrelated'}), 'Already approved.');
+assert.equal(draft({challenge: 'A', results: 'B', transcript: 'private'}), '## The challenge\n\nA\n\n## Results\n\nB');
+console.log('3 worksheet checks passed');

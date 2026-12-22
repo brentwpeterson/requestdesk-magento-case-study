@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+/**
+ * Created by Qoliber
+ *
+ * @category    Qoliber
+ * @package     RequestDesk_CaseStudy
+ * @author      Jakub Winkler <jwinkler@qoliber.com>
+ */
+ -->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="qoliber_casestudy_entity">
+        <column xsi:type="smallint" name="entity_id" comment="Entity ID" nullable="false"
+                unsigned="true" identity="true"/>
+        <column xsi:type="int" name="customer_id" nullable="false" unsigned="true" comment="Customer ID"/>
+        <column xsi:type="varchar" name="uuid" nullable="true" length="36" comment="UUID"/>
+        <column xsi:type="smallint" name="position" comment="Position" nullable="false" default="1"/>
+        <column xsi:type="smallint" name="is_active" comment="Is Active" nullable="false"/>
+        <column xsi:type="varchar" name="title" comment="Title" nullable="false"/>
+        <column xsi:type="text" name="summary" comment="Summary" nullable="false"/>
+        <column xsi:type="text" name="content" comment="Content" nullable="false"/>
+        <column xsi:type="text" name="screenshots_list" comment="Screenshots List" nullable="false"/>
+        <column xsi:type="varchar" name="store_url" comment="Store URL" nullable="false"/>
+        <column xsi:type="varchar" name="url_key" comment="Url Key" nullable="true"/>
+        <column xsi:type="varchar" name="image" comment="Store Logo" nullable="false"/>
+        <column xsi:type="varchar" name="meta_title" comment="Meta title" nullable="true"/>
+        <column xsi:type="varchar" name="meta_description" comment="Meta description" nullable="true"/>
+        <column xsi:type="varchar" name="meta_keywords" comment="Meta keywords" nullable="true"/>
+        <column xsi:type="varchar" name="magento_version" nullable="false" length="255" comment="Magento Version"/>
+        <column xsi:type="varchar" name="frontend_type" nullable="false" length="255" comment="Frontend Type"/>
+        <column xsi:type="varchar" name="vertical_types" nullable="true" comment="Vertical Types"/>
+        <column xsi:type="varchar" name="customer_focus" nullable="true" comment="Customer Focus"/>
+        <column xsi:type="varchar" name="regional_focus" nullable="true" comment="Regional Focus"/>
+        <column xsi:type="varchar" name="country_id" nullable="false" length="2" comment="Country ID"/>
+        <column xsi:type="text" name="extension_vendors" nullable="true" comment="Extension Vendors"/>
+        <column xsi:type="text" name="integrations" nullable="true" comment="Integrations"/>
+        <column xsi:type="varchar" name="hosting_stack" nullable="true" comment="Hosting Stack"/>
+        <column name="created_at" xsi:type="timestamp" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Creation Time"/>
+        <column name="updated_at" xsi:type="timestamp" nullable="false" on_update="true" default="CURRENT_TIMESTAMP"
+                comment="Update Time"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+
+        <constraint xsi:type="unique" referenceId="QOLIBER_CASESTUDY_URL_KEY">
+            <column name="url_key"/>
+        </constraint>
+
+        <constraint xsi:type="unique" referenceId="QOLIBER_CASESTUDY_UUID">
+            <column name="uuid"/>
+        </constraint>
+
+        <constraint xsi:type="foreign" referenceId="QOLIBER_CASESTUDY_CUSTOMER_ID_CUSTOMER_ENTITY_ID"
+                    table="qoliber_casestudy_entity" column="customer_id" referenceTable="customer_entity"
+                    referenceColumn="entity_id" onDelete="CASCADE" />
+    </table>
+
+    <!--
+        Store scoping for Qoliber case studies, modelled on cms_page_store.
+        A row per (case study, store view) it is published to; store_id 0 means all store views.
+        Owned by this module rather than named qoliber_* so a future Qoliber release cannot collide with it.
+    -->
+    <table name="magentoassociation_casestudy_store" resource="default" engine="innodb"
+           comment="Case Study To Store Linkage Table">
+        <column xsi:type="smallint" name="entity_id" unsigned="true" nullable="false" identity="false"
+                comment="Case Study ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" identity="false"
+                comment="Store ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MA_CASESTUDY_STORE_ENTITY_ID_QOLIBER_CASESTUDY_ENTITY_ENTITY_ID"
+                    table="magentoassociation_casestudy_store" column="entity_id"
+                    referenceTable="qoliber_casestudy_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="MA_CASESTUDY_STORE_STORE_ID_STORE_STORE_ID"
+                    table="magentoassociation_casestudy_store" column="store_id"
+                    referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="MA_CASESTUDY_STORE_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+    <table name="requestdesk_case_study_article" resource="default" engine="innodb" comment="Case Study Article">
+        <column xsi:type="smallint" name="entity_id" nullable="false" unsigned="true" comment="Case study"/>
+        <column xsi:type="int" name="post_id" nullable="false" unsigned="true" comment="Blog article"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="entity_id"/></constraint>
+        <constraint xsi:type="unique" referenceId="RD_CASE_ARTICLE_POST"><column name="post_id"/></constraint>
+        <constraint xsi:type="foreign" referenceId="RD_CASE_ARTICLE_CASE_FK" table="requestdesk_case_study_article"
+            column="entity_id" referenceTable="qoliber_casestudy_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="RD_CASE_ARTICLE_POST_FK" table="requestdesk_case_study_article"
+            column="post_id" referenceTable="requestdesk_blog_post" referenceColumn="post_id" onDelete="CASCADE"/>
+    </table>
+    <table name="requestdesk_case_study_worksheet" resource="default" engine="innodb" comment="Private worksheets">
+        <column xsi:type="int" name="customer_id" nullable="false" unsigned="true" comment="Owner"/>
+        <column xsi:type="smallint" name="study_id" nullable="false" unsigned="true" comment="Study or zero for new"/>
+        <column xsi:type="text" name="answers" nullable="false" comment="Private answers"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="customer_id"/><column name="study_id"/></constraint>
+        <constraint xsi:type="foreign" referenceId="RD_CASE_WORKSHEET_CUSTOMER" table="requestdesk_case_study_worksheet"
+            column="customer_id" referenceTable="customer_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+    </table>
+</schema>

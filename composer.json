@@ -1,0 +1,18 @@
+{
+    "name": "requestdesk/magento-case-study",
+    "description": "Member case study submissions and directory for RequestDesk Blog",
+    "type": "magento2-module",
+    "license": "OSL-3.0",
+    "require": {
+        "php": "^8.2",
+        "magento/framework": "^103.0",
+        "ramsey/uuid": "^4.0",
+        "opensearch-project/opensearch-php": "^2.0",
+        "requestdesk/magento-blog": "^1.14.7",
+        "cebe/markdown": "^1.2"
+    },
+    "autoload": {
+        "files": ["registration.php"],
+        "psr-4": {"RequestDesk\\CaseStudy\\": ""}
+    }
+}

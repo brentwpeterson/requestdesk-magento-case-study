@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+/**
+ * Created by Qoliber
+ *
+ * @category    Qoliber
+ * @package     RequestDesk_CaseStudy
+ * @author      Jakub Winkler <jwinkler@qoliber.com>
+ */
+ -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="qoliber_casestudy" translate="label" type="text" sortOrder="10"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Case Study Manager</label>
+            <tab>general</tab>
+            <resource>RequestDesk_CaseStudy::config</resource>
+            <group id="settings" translate="label" type="text" sortOrder="10"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Settings</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="1"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="marketing_team_email" translate="label comment" type="text" sortOrder="2"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Marketing Team Email Address</label>
+                    <comment>Email address to notify when new case studies are submitted</comment>
+                    <validate>validate-email</validate>
+                </field>
+                <field id="email_template" translate="label comment" type="select" sortOrder="3"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Email Template</label>
+                    <comment>Select the email template for case study notifications</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+                <field id="magento_versions" translate="label" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Magento Versions</label>
+                    <comment>Enter one version per line in JSON format: {"version": "Magento 2.4.6"}</comment>
+                    <frontend_model>RequestDesk\CaseStudy\Block\System\Config\MagentoVersion</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                </field>
+                <field id="frontend_types" translate="label" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Frontend Types</label>
+                    <comment>Enter one type per line in JSON format: {"type": "Luma"}</comment>
+                    <frontend_model>RequestDesk\CaseStudy\Block\System\Config\FrontendType</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                </field>
+                <field id="vertical_types" translate="label" sortOrder="4" showInDefault="1">
+                    <label>Vertical Types</label>
+                    <frontend_model>RequestDesk\CaseStudy\Block\System\Config\VerticalType</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                </field>
+                <field id="customer_focus" translate="label" sortOrder="5" showInDefault="1">
+                    <label>Customer Focus</label>
+                    <frontend_model>RequestDesk\CaseStudy\Block\System\Config\CustomerFocus</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                </field>
+                <field id="regional_focus" translate="label" sortOrder="6" showInDefault="1">
+                    <label>Regional Focus</label>
+                    <frontend_model>RequestDesk\CaseStudy\Block\System\Config\RegionalFocus</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                </field>
+                <field id="extension_vendors" translate="label" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Extension Vendors</label>
+                    <comment>Enter one vendor per line in JSON format: {"type": "qoliber"}</comment>
+                    <frontend_model>RequestDesk\CaseStudy\Block\System\Config\ExtensionVendor</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                </field>
+                <field id="integrations" translate="label"
+                       sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Integrations</label>
+                    <comment>Enter one integration per line in JSON format: {"type": "ERP"}</comment>
+                    <frontend_model>RequestDesk\CaseStudy\Block\System\Config\Integration</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                </field>
+                <field id="hosting_stack" translate="label" sortOrder="50"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Hosting Stack</label>
+                    <comment>Enter one stack per line in JSON format: {"type": "On-Premise"}</comment>
+                    <frontend_model>RequestDesk\CaseStudy\Block\System\Config\HostingStack</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                </field>
+            </group>
+            <group id="opensearch" translate="label comment" type="text" sortOrder="20"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>OpenSearch Configuration</label>
+                <field id="hostname" translate="label comment" type="text" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Hostname</label>
+                    <comment>OpenSearch server hostname</comment>
+                </field>
+                <field id="use_https" translate="label comment" type="select" sortOrder="15"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Use HTTPS</label>
+                    <comment>Enable if OpenSearch server uses HTTPS</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="port" translate="label comment" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Port</label>
+                    <comment>OpenSearch server port</comment>
+                    <validate>validate-number</validate>
+                </field>
+                <field id="index_name" translate="label" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Index Name</label>
+                    <comment>Name of the OpenSearch index for case studies</comment>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="enable_auth" translate="label comment" type="select" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Authentication</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="username" translate="label comment" type="obscure" sortOrder="50"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Username</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <depends><field id="enable_auth">1</field></depends>
+                </field>
+                <field id="password" translate="label comment" type="obscure" sortOrder="60"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Password</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <depends><field id="enable_auth">1</field></depends>
+                </field>
+                <field id="check_connection" translate="label" type="text" sortOrder="70"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Check Connection</label>
+                    <frontend_model>RequestDesk\CaseStudy\Block\System\Config\CheckConnection</frontend_model>
+                    <comment>Click to verify OpenSearch connection and index existence</comment>
+                </field>
+            </group>
+        </section>
+
+        <section id="casestudy_publisher" translate="label" sortOrder="15" showInDefault="1" showInWebsite="1"
+                 showInStore="1">
+            <class>separator-top</class>
+            <label>Case Study Storefront</label>
+            <tab>general</tab>
+            <resource>RequestDesk_CaseStudy::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable Storefront Pages</label>
+                    <comment>Turn the /case-studies listing and detail pages on for this scope.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="page_size" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1"
+                       showInStore="1" canRestore="1">
+                    <label>Case Studies Per Page</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="heading" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1"
+                       showInStore="1" canRestore="1">
+                    <label>Listing Heading</label>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="intro" translate="label comment" type="textarea" sortOrder="40" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Listing Introduction</label>
+                    <comment>Plain text shown under the heading.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="seo" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Listing Page SEO</label>
+                <field id="meta_title" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1"
+                       showInStore="1" canRestore="1">
+                    <label>Meta Title</label>
+                </field>
+                <field id="meta_description" translate="label" type="textarea" sortOrder="20" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Meta Description</label>
+                </field>
+                <field id="meta_keywords" translate="label" type="textarea" sortOrder="30" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Meta Keywords</label>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

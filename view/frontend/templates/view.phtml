@@ -1,0 +1,134 @@
+<?php
+/**
+ * @category    MagentoAssociation
+ * @package     RequestDesk_CaseStudy
+ */
+
+/** @var \RequestDesk\CaseStudy\Block\DetailView $block */
+/** @var \Magento\Framework\Escaper $escaper */
+
+$caseStudy = $block->getCaseStudy();
+
+if ($caseStudy === null) {
+    return;
+}
+
+$presenter = $block->getPresenter();
+$tags = $presenter->getTags($caseStudy);
+$integrations = $presenter->getIntegrations($caseStudy);
+$vendors = $presenter->getExtensionVendors($caseStudy);
+$screenshots = $presenter->getScreenshots($caseStudy);
+$merchantUrl = $presenter->getStoreUrl($caseStudy);
+$country = $presenter->getCountryName($caseStudy);
+$contentHtml = $presenter->getContentHtml($caseStudy);
+?>
+<article class="container mx-auto px-4 py-8 lg:py-12">
+    <a href="<?= $escaper->escapeUrl($presenter->getListUrl()) ?>"
+       class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">
+        <span aria-hidden="true">&larr;</span>
+        <?= $escaper->escapeHtml(__('All case studies')) ?>
+    </a>
+
+    <header class="mt-6 flex flex-col gap-6 border-b border-gray-200 pb-8 sm:flex-row sm:items-center">
+        <div class="flex h-24 w-24 shrink-0 items-center justify-center rounded-lg border border-gray-200
+                    bg-gray-50 p-3">
+            <img src="<?= $escaper->escapeUrl($presenter->getImageUrl($caseStudy)) ?>"
+                 alt="<?= $escaper->escapeHtmlAttr($caseStudy->getTitle()) ?>"
+                 class="max-h-full max-w-full object-contain"/>
+        </div>
+        <div>
+            <h1 class="text-3xl font-bold tracking-tight text-gray-900 lg:text-4xl">
+                <?= $escaper->escapeHtml($caseStudy->getTitle()) ?>
+            </h1>
+            <?php if ($country !== ''): ?>
+                <p class="mt-1 text-sm uppercase tracking-wide text-gray-500">
+                    <?= $escaper->escapeHtml($country) ?>
+                </p>
+            <?php endif; ?>
+            <?php if ($merchantUrl !== ''): ?>
+                <a href="<?= $escaper->escapeUrl($merchantUrl) ?>"
+                   target="_blank"
+                   rel="noopener nofollow"
+                   class="mt-2 inline-block text-sm font-semibold text-indigo-600 hover:text-indigo-800">
+                    <?= $escaper->escapeHtml(__('Visit the store')) ?>
+                    <span aria-hidden="true">&nearr;</span>
+                </a>
+            <?php endif; ?>
+        </div>
+    </header>
+
+    <div class="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-3">
+        <div class="lg:col-span-2">
+            <p class="text-lg leading-relaxed text-gray-700">
+                <?= $escaper->escapeHtml($caseStudy->getSummary()) ?>
+            </p>
+
+            <?php if ($contentHtml !== ''): ?>
+                <?php // Rendered from Markdown and sanitised through Escaper's tag whitelist in MarkdownRenderer. ?>
+                <div class="prose prose-indigo mt-8 max-w-none">
+                    <?= /** @noEscape */ $contentHtml ?>
+                </div>
+            <?php endif; ?>
+
+            <?php if ($screenshots !== []): ?>
+                <section class="mt-10">
+                    <h2 class="text-lg font-semibold text-gray-900">
+                        <?= $escaper->escapeHtml(__('Featured pages')) ?>
+                    </h2>
+                    <?php // Divs rather than <ul>/<li> throughout: the theme's .page-main ul li:before paints an
+                          // orange bullet that no Tailwind utility can override. ?>
+                    <div class="mt-3 space-y-2">
+                        <?php foreach ($screenshots as $screenshot): ?>
+                            <div>
+                                <a href="<?= $escaper->escapeUrl($screenshot) ?>"
+                                   target="_blank"
+                                   rel="noopener nofollow"
+                                   class="break-all text-sm text-indigo-600 hover:text-indigo-800">
+                                    <?= $escaper->escapeHtml($screenshot) ?>
+                                </a>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </section>
+            <?php endif; ?>
+        </div>
+
+        <aside class="lg:col-span-1">
+            <div class="rounded-lg border border-gray-200 bg-gray-50 p-5">
+                <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                    <?= $escaper->escapeHtml(__('Case Study Details')) ?>
+                </h2>
+
+                <?php if ($tags !== []): ?>
+                    <div class="mt-3 flex flex-wrap gap-1.5">
+                        <?php foreach ($tags as $tag): ?>
+                            <span class="rounded bg-white px-2 py-1 text-xs text-gray-700 ring-1 ring-gray-200">
+                                <?= $escaper->escapeHtml($tag) ?>
+                            </span>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+
+                <?php // Pairs rather than a keyed array: __() returns a Phrase object, which cannot be an array key. ?>
+                <?php $groups = [[__('Integrations'), $integrations], [__('Extension Vendors'), $vendors]]; ?>
+                <?php foreach ($groups as [$label, $items]): ?>
+                    <?php if ($items !== []): ?>
+                        <div class="mt-5">
+                            <h3 class="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                                <?= $escaper->escapeHtml($label) ?>
+                            </h3>
+                            <div class="mt-2 flex flex-wrap gap-1.5">
+                                <?php foreach ($items as $item): ?>
+                                    <span class="rounded bg-white px-2 py-1 text-xs text-gray-700
+                                                 ring-1 ring-gray-200">
+                                        <?= $escaper->escapeHtml($item) ?>
+                                    </span>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            </div>
+        </aside>
+    </div>
+</article>
