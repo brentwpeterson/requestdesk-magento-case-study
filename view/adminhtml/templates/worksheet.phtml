@@ -1,0 +1,26 @@
+<?php
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<details class="admin__fieldset" data-mage-init='{"RequestDesk_CaseStudy/js/worksheet":{}}'
+         data-endpoint="<?= $escaper->escapeUrl($block->getUrl('casestudy/casestudy/generate')) ?>">
+    <summary class="admin__fieldset-legend"><?= $escaper->escapeHtml(__('Build a case study draft')) ?></summary>
+    <p><?= $escaper->escapeHtml(__('These working notes are temporary. Copy the reviewed draft into Content before saving.')) ?></p>
+    <?php foreach (\RequestDesk\CaseStudy\Model\Worksheet::QUESTIONS as $key => $question): ?>
+        <?php if (in_array($key, ['permissions', 'transcript', 'draft'], true)) { continue; } ?>
+        <label class="admin__field">
+            <span><?= $escaper->escapeHtml(__($question)) ?></span>
+            <textarea class="admin__control-textarea" rows="2" data-key="<?= $escaper->escapeHtmlAttr($key) ?>"></textarea>
+        </label>
+    <?php endforeach; ?>
+    <label class="admin__field"><?= $escaper->escapeHtml(__('Approved transcript excerpts or existing draft')) ?>
+        <textarea class="admin__control-textarea" data-key="source" rows="5"></textarea>
+    </label>
+    <button type="button" data-build><?= $escaper->escapeHtml(__('Assemble locally')) ?></button>
+    <button type="button" data-generate><?= $escaper->escapeHtml(__('Generate with RequestDesk')) ?></button>
+    <p role="status"></p>
+    <label><?= $escaper->escapeHtml(__('Review your draft')) ?>
+        <textarea class="admin__control-textarea" rows="10" data-result></textarea>
+    </label>
+    <button type="button" data-apply><?= $escaper->escapeHtml(__('Copy draft to Content')) ?></button>
+</details>

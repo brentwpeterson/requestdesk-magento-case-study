@@ -86,6 +86,12 @@
                     <frontend_model>RequestDesk\CaseStudy\Block\System\Config\HostingStack</frontend_model>
                     <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
                 </field>
+                <field id="wizard_key" translate="label comment" type="obscure" sortOrder="100"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>RequestDesk wizard agent key</label>
+                    <comment>Optional. Leave empty to keep drafting local.</comment>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                </field>
             </group>
             <group id="opensearch" translate="label comment" type="text" sortOrder="20"
                    showInDefault="1" showInWebsite="1" showInStore="1">

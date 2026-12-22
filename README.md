@@ -6,6 +6,8 @@ This Magento 2 Composer package requires RequestDesk Blog 1.14.7 or later in the
 
 Members open My Account and use the questionnaire or enter Markdown directly. The worksheet saves separately per customer and study, with one slot for an unsubmitted new study. The transcript is a private reference. The local builder assembles supplied answers or an existing draft, without external generation. Only the detailed description is converted into the Blog body. Review quotes, links, images and publishing permissions before approval.
 
+Admins can assemble temporary notes locally or explicitly send the displayed worksheet to RequestDesk for AI drafting with a separately configured encrypted wizard agent key. The member transcript and private permissions are never automatically included. Only paste approved material into the admin worksheet. Review the result before copying to Content.
+
 In Content > Case Studies > Manage, select the store view and enter an existing Blog post ID or leave it blank to create a private draft. Approve for Blog links the post. A linked post is never rewritten by reapproval. Publish, schedule, edit the byline, set the featured image and assign the Case Studies category in Blog. A member edit returns a submission to review. Unpublishing an existing article is a separate Blog action. Removing a case study does not delete a Blog article.
 
 ## Local rehearsal before release

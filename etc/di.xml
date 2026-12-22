@@ -115,4 +115,9 @@
             </argument>
         </arguments>
     </type>
+    <type name="RequestDesk\CaseStudy\Model\DraftGenerator">
+        <arguments>
+            <argument name="client" xsi:type="object" shared="false">Magento\Framework\HTTP\Client\Curl</argument>
+        </arguments>
+    </type>
 </config>
