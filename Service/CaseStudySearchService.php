@@ -11,21 +11,16 @@ declare(strict_types=1);
 
 namespace RequestDesk\CaseStudy\Service;
 
-use Magento\AdvancedSearch\Model\Client\ClientResolver;
-use Magento\Framework\App\Config\ScopeConfigInterface;
+use RequestDesk\CaseStudy\Model\OpenSearch\OpenSearchClient;
+use RequestDesk\CaseStudy\Model\Article;
 use RequestDesk\CaseStudy\Api\CaseStudySearchServiceInterface;
 use RequestDesk\CaseStudy\Api\Data\OpenSearchQueryInterface;
 
 class CaseStudySearchService implements CaseStudySearchServiceInterface
 {
-    /**
-     * @param \Magento\AdvancedSearch\Model\Client\ClientResolver $clientResolver
-     * @param \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig
-     */
     public function __construct(
-        private readonly \RequestDesk\CaseStudy\Model\Article $article,
-        private readonly ClientResolver $clientResolver,
-        private readonly ScopeConfigInterface $scopeConfig,
+        private readonly Article $article,
+        private readonly OpenSearchClient $search
     ) {
     }
 
@@ -37,13 +32,14 @@ class CaseStudySearchService implements CaseStudySearchServiceInterface
      */
     public function search(OpenSearchQueryInterface $filters): array
     {
-        $client = $this->clientResolver->create();
+        $client = $this->search->getClient();
 
         // @phpstan-ignore-next-line
-        if ($client->indexExists($this->getIndexName())) {
+        if ($client->indices()->exists(['index' => $this->search->getIndexName()])) {
             $must[] = ['match' => ['is_active' => 1]];
 
             $fields = [
+                'hosting_stack' => $filters->getHostingStack(),
                 'country_id' => $filters->getCountryId(),
                 'magento_version' => $filters->getMagentoVersion(),
                 'frontend_type' => $filters->getFrontendType(),
@@ -89,7 +85,7 @@ class CaseStudySearchService implements CaseStudySearchServiceInterface
             }
 
             $searchParams = [
-                'index' => $this->getIndexName(),
+                'index' => $this->search->getIndexName(),
                 'body' => [
                     'query' => [
                         'bool' => [
@@ -100,21 +96,11 @@ class CaseStudySearchService implements CaseStudySearchServiceInterface
             ];
 
             // @phpstan-ignore-next-line
-            $response = $client->query($searchParams);
+            $response = $client->search($searchParams);
 
             return $this->article->filterHits(array_column($response['hits']['hits'], '_source'));
         }
 
         return [];
-    }
-
-    /**
-     * Get Index Name
-     *
-     * @return mixed
-     */
-    public function getIndexName(): mixed
-    {
-        return $this->scopeConfig->getValue('qoliber_casestudy/opensearch/entity_index');
     }
 }
