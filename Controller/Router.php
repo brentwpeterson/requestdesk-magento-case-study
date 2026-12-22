@@ -52,7 +52,7 @@ class Router implements RouterInterface
     {
         // A hidden article forwards to noroute with its original path intact.
         // Let Magento finish that forward instead of matching the URL again.
-        if ($request->getActionName() === 'noroute' || $request->getModuleName() === self::FRONT_NAME) {
+        if ($request->getModuleName() || $request->getActionName() === 'noroute') {
             return null;
         }
 
