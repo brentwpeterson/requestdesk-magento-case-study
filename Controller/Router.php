@@ -50,6 +50,12 @@ class Router implements RouterInterface
      */
     public function match(RequestInterface $request): ?ActionInterface
     {
+        // A hidden article forwards to noroute with its original path intact.
+        // Let Magento finish that forward instead of matching the URL again.
+        if ($request->getActionName() === 'noroute' || $request->getModuleName() === self::FRONT_NAME) {
+            return null;
+        }
+
         $identifier = trim((string) $request->getPathInfo(), '/');
         $segments = explode('/', $identifier);
         if ($segments[0] !== self::FRONT_NAME || count($segments) > 2 || !$this->config->isEnabled()) {
