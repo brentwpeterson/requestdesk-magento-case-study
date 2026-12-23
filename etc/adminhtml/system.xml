@@ -198,6 +198,12 @@
                     <label>Button Label</label>
                     <comment>Leave empty to hide the invitation on /case-studies.</comment>
                 </field>
+                <field id="store" translate="label comment" type="select" sortOrder="40" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Open the Form On</label>
+                    <source_model>RequestDesk\CaseStudy\Model\Config\Source\SubmitStore</source_model>
+                    <comment>Choose the website where members have their accounts.</comment>
+                </field>
             </group>
             <group id="seo" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>Listing Page SEO</label>

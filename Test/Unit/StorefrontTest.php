@@ -86,4 +86,26 @@ class StorefrontTest extends TestCase
         );
         self::assertSame($redirect, $controller->execute());
     }
+
+    /**
+     * @dataProvider submitStores
+     */
+    public function testInvitationOpensTheFormOnTheConfiguredStore(string $storeCode, array $params): void
+    {
+        $config = $this->createMock(StorefrontConfig::class);
+        $config->method('getCtaStoreCode')->willReturn($storeCode);
+        $block = $this->getMockBuilder(\RequestDesk\CaseStudy\Block\ListView::class)
+            ->disableOriginalConstructor()
+            ->onlyMethods(['getUrl'])
+            ->getMock();
+        (new \ReflectionProperty(\RequestDesk\CaseStudy\Block\ListView::class, 'config'))->setValue($block, $config);
+        $block->expects(self::once())->method('getUrl')->with('casestudy/customer/edit', $params)
+            ->willReturn('https://example.com/form');
+        self::assertSame('https://example.com/form', $block->getSubmitUrl());
+    }
+
+    public static function submitStores(): array
+    {
+        return ['current store' => ['', []], 'members website' => ['hub', ['_scope' => 'hub']]];
+    }
 }

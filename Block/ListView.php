@@ -117,11 +117,15 @@ class ListView extends Template
     /**
      * Get the submission form URL. Signed-out visitors are sent to sign in first, then back to the form.
      *
+     * Customer accounts can be separate per website, so the form can live on the website where members sign in.
+     *
      * @return string
      */
     public function getSubmitUrl(): string
     {
-        return $this->getUrl('casestudy/customer/edit');
+        $storeCode = $this->config->getCtaStoreCode();
+
+        return $this->getUrl('casestudy/customer/edit', $storeCode === '' ? [] : ['_scope' => $storeCode]);
     }
 
     /**

@@ -38,6 +38,9 @@ class StorefrontConfig
     private const XML_PATH_CTA_BUTTON = 'casestudy_publisher/submit_cta/button';
 
     /** @var string */
+    private const XML_PATH_CTA_STORE = 'casestudy_publisher/submit_cta/store';
+
+    /** @var string */
     private const XML_PATH_META_TITLE = 'casestudy_publisher/seo/meta_title';
 
     /** @var string */
@@ -128,6 +131,16 @@ class StorefrontConfig
     public function getCtaButton(): string
     {
         return trim((string) $this->scopeConfig->getValue(self::XML_PATH_CTA_BUTTON, ScopeInterface::SCOPE_STORE));
+    }
+
+    /**
+     * Get the code of the store view whose submission form the invitation opens. Empty means the current one.
+     *
+     * @return string
+     */
+    public function getCtaStoreCode(): string
+    {
+        return trim((string) $this->scopeConfig->getValue(self::XML_PATH_CTA_STORE, ScopeInterface::SCOPE_STORE));
     }
 
     /**

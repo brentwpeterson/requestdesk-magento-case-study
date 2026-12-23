@@ -169,6 +169,7 @@
                 <heading>Share your Magento case study</heading>
                 <text>Agencies and merchants, show the community what you built. Sign in or create an account, answer a few questions, and our team will review your case study before it goes live.</text>
                 <button>Submit your case study</button>
+                <store/>
             </submit_cta>
             <seo>
                 <meta_title>Case Studies</meta_title>
