@@ -85,6 +85,46 @@ class ListView extends Template
     }
 
     /**
+     * Get the heading of the invitation to submit a case study
+     *
+     * @return string
+     */
+    public function getCtaHeading(): string
+    {
+        return $this->config->getCtaHeading();
+    }
+
+    /**
+     * Get the text of the invitation to submit a case study
+     *
+     * @return string
+     */
+    public function getCtaText(): string
+    {
+        return $this->config->getCtaText();
+    }
+
+    /**
+     * Get the invitation's button label
+     *
+     * @return string
+     */
+    public function getCtaButton(): string
+    {
+        return $this->config->getCtaButton();
+    }
+
+    /**
+     * Get the submission form URL. Signed-out visitors are sent to sign in first, then back to the form.
+     *
+     * @return string
+     */
+    public function getSubmitUrl(): string
+    {
+        return $this->getUrl('casestudy/customer/edit');
+    }
+
+    /**
      * Get the total number of matching case studies
      *
      * @return int

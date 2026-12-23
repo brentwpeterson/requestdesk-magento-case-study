@@ -61,4 +61,29 @@ class StorefrontTest extends TestCase
         $service = new CaseStudySearchService($article, $search);
         self::assertSame([], $service->search((new OpenSearchQuery())->setCountryId('US')));
     }
+
+    public function testSignedOutVisitorReturnsToTheFormAfterSignIn(): void
+    {
+        $session = $this->getMockBuilder(\Magento\Customer\Model\Session::class)
+            ->disableOriginalConstructor()
+            ->onlyMethods(['isLoggedIn', 'setBeforeAuthUrl'])
+            ->getMock();
+        $session->method('isLoggedIn')->willReturn(false);
+        $session->expects(self::once())->method('setBeforeAuthUrl')->with('https://example.com/form');
+        $url = $this->createMock(\Magento\Framework\UrlInterface::class);
+        $url->method('getUrl')->with('casestudy/customer/edit', [])->willReturn('https://example.com/form');
+        $redirect = $this->createMock(\Magento\Framework\Controller\Result\Redirect::class);
+        $redirect->expects(self::once())->method('setPath')->with('customer/account/login');
+        $results = $this->createMock(\Magento\Framework\Controller\ResultFactory::class);
+        $results->method('create')->willReturn($redirect);
+        $controller = new \RequestDesk\CaseStudy\Controller\Customer\Edit(
+            $results,
+            $session,
+            $this->createMock(\Magento\Framework\App\RequestInterface::class),
+            $this->createMock(\RequestDesk\CaseStudy\Api\CaseStudyRepositoryInterface::class),
+            $this->createMock(\Magento\Framework\Message\ManagerInterface::class),
+            $url
+        );
+        self::assertSame($redirect, $controller->execute());
+    }
 }

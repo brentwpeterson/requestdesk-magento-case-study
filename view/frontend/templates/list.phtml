@@ -24,6 +24,25 @@ $intro = $block->getIntro();
         <?php endif; ?>
     </header>
 
+    <?php if ($block->getCtaButton() !== ''): ?>
+        <section class="mt-8 rounded-lg border border-gray-200 bg-gray-50 p-6">
+            <?php if ($block->getCtaHeading() !== ''): ?>
+                <h2 class="text-xl font-semibold text-gray-900">
+                    <?= $escaper->escapeHtml($block->getCtaHeading()) ?>
+                </h2>
+            <?php endif; ?>
+            <?php if ($block->getCtaText() !== ''): ?>
+                <p class="mt-3 max-w-2xl text-base leading-relaxed text-gray-600">
+                    <?= $escaper->escapeHtml($block->getCtaText()) ?>
+                </p>
+            <?php endif; ?>
+            <a href="<?= $escaper->escapeUrl($block->getSubmitUrl()) ?>" rel="nofollow"
+               class="btn btn-primary mt-4 inline-flex">
+                <?= $escaper->escapeHtml($block->getCtaButton()) ?>
+            </a>
+        </section>
+    <?php endif; ?>
+
     <div class="mt-8 grid grid-cols-1 gap-8 lg:mt-12 lg:grid-cols-4">
         <aside class="lg:col-span-1">
             <?= /** @noEscape */ $block->getChildHtml('filters') ?>

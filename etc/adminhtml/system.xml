@@ -183,6 +183,22 @@
                     </depends>
                 </field>
             </group>
+            <group id="submit_cta" translate="label" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Submit a Case Study Invitation</label>
+                <field id="heading" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1"
+                       showInStore="1" canRestore="1">
+                    <label>Heading</label>
+                </field>
+                <field id="text" translate="label" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="1"
+                       showInStore="1" canRestore="1">
+                    <label>Text</label>
+                </field>
+                <field id="button" translate="label comment" type="text" sortOrder="30" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Button Label</label>
+                    <comment>Leave empty to hide the invitation on /case-studies.</comment>
+                </field>
+            </group>
             <group id="seo" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>Listing Page SEO</label>
                 <field id="meta_title" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1"

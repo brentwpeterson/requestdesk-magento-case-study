@@ -29,6 +29,15 @@ class StorefrontConfig
     private const XML_PATH_INTRO = 'casestudy_publisher/general/intro';
 
     /** @var string */
+    private const XML_PATH_CTA_HEADING = 'casestudy_publisher/submit_cta/heading';
+
+    /** @var string */
+    private const XML_PATH_CTA_TEXT = 'casestudy_publisher/submit_cta/text';
+
+    /** @var string */
+    private const XML_PATH_CTA_BUTTON = 'casestudy_publisher/submit_cta/button';
+
+    /** @var string */
     private const XML_PATH_META_TITLE = 'casestudy_publisher/seo/meta_title';
 
     /** @var string */
@@ -89,6 +98,36 @@ class StorefrontConfig
     public function getIntro(): string
     {
         return (string) $this->scopeConfig->getValue(self::XML_PATH_INTRO, ScopeInterface::SCOPE_STORE);
+    }
+
+    /**
+     * Get the heading of the invitation to submit a case study
+     *
+     * @return string
+     */
+    public function getCtaHeading(): string
+    {
+        return trim((string) $this->scopeConfig->getValue(self::XML_PATH_CTA_HEADING, ScopeInterface::SCOPE_STORE));
+    }
+
+    /**
+     * Get the text of the invitation to submit a case study
+     *
+     * @return string
+     */
+    public function getCtaText(): string
+    {
+        return trim((string) $this->scopeConfig->getValue(self::XML_PATH_CTA_TEXT, ScopeInterface::SCOPE_STORE));
+    }
+
+    /**
+     * Get the invitation's button label. An empty label hides the invitation.
+     *
+     * @return string
+     */
+    public function getCtaButton(): string
+    {
+        return trim((string) $this->scopeConfig->getValue(self::XML_PATH_CTA_BUTTON, ScopeInterface::SCOPE_STORE));
     }
 
     /**

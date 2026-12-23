@@ -19,6 +19,7 @@ use Magento\Framework\Controller\ResultInterface;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Framework\Message\ManagerInterface;
+use Magento\Framework\UrlInterface;
 use Magento\Framework\View\Result\Page;
 use RequestDesk\CaseStudy\Api\CaseStudyRepositoryInterface;
 
@@ -30,13 +31,15 @@ class Edit implements HttpGetActionInterface
      * @param \Magento\Framework\App\RequestInterface $request
      * @param \RequestDesk\CaseStudy\Api\CaseStudyRepositoryInterface $caseStudyRepository
      * @param \Magento\Framework\Message\ManagerInterface $messageManager
+     * @param \Magento\Framework\UrlInterface $url
      */
     public function __construct(
         private readonly ResultFactory $resultFactory,
         private readonly Session $customerSession,
         private readonly RequestInterface $request,
         private readonly CaseStudyRepositoryInterface $caseStudyRepository,
-        private readonly ManagerInterface $messageManager
+        private readonly ManagerInterface $messageManager,
+        private readonly UrlInterface $url
     ) {
     }
 
@@ -48,6 +51,11 @@ class Edit implements HttpGetActionInterface
     public function execute(): ResultInterface
     {
         if (!$this->customerSession->isLoggedIn()) {
+            // Magento returns the visitor here after they sign in or create an account.
+            $id = (int) $this->request->getParam('id');
+            $this->customerSession->setBeforeAuthUrl(
+                $this->url->getUrl('casestudy/customer/edit', $id ? ['id' => $id] : [])
+            );
             $resultRedirect = $this->resultFactory->create(ResultFactory::TYPE_REDIRECT);
             $resultRedirect->setPath('customer/account/login'); // @phpstan-ignore-line
             return $resultRedirect;
@@ -77,7 +85,9 @@ class Edit implements HttpGetActionInterface
 
         /** @var Page $resultPage */
         $resultPage = $this->resultFactory->create(ResultFactory::TYPE_PAGE);
-        $resultPage->getConfig()->getTitle()->set(__('Edit Case Study')->render());
+        $resultPage->getConfig()->getTitle()->set(
+            ($id ? __('Edit Case Study') : __('Submit Your Case Study'))->render()
+        );
 
         return $resultPage;
     }
