@@ -56,6 +56,12 @@ class Edit implements HttpGetActionInterface
             $this->customerSession->setBeforeAuthUrl(
                 $this->url->getUrl('casestudy/customer/edit', $id ? ['id' => $id] : [])
             );
+            if (!$id) {
+                $this->messageManager->addComplexNoticeMessage(
+                    'caseStudyCreateAccountMessage',
+                    ['url' => $this->url->getUrl('customer/account/create')]
+                );
+            }
             $resultRedirect = $this->resultFactory->create(ResultFactory::TYPE_REDIRECT);
             $resultRedirect->setPath('customer/account/login'); // @phpstan-ignore-line
             return $resultRedirect;

@@ -19,4 +19,18 @@
             </argument>
         </arguments>
     </type>
+
+    <!-- Sign-in page message with a link, for visitors sent there from the submission form. -->
+    <type name="Magento\Framework\View\Element\Message\MessageConfigurationsPool">
+        <arguments>
+            <argument name="configurationsMap" xsi:type="array">
+                <item name="caseStudyCreateAccountMessage" xsi:type="array">
+                    <item name="renderer" xsi:type="const">\Magento\Framework\View\Element\Message\Renderer\BlockRenderer::CODE</item>
+                    <item name="data" xsi:type="array">
+                        <item name="template" xsi:type="string">RequestDesk_CaseStudy::messages/create-account.phtml</item>
+                    </item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
 </config>

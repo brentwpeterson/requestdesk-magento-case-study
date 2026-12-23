@@ -1,0 +1,18 @@
+<?php
+/**
+ * @category    MagentoAssociation
+ * @package     RequestDesk_CaseStudy
+ */
+
+declare(strict_types=1);
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?= $escaper->escapeHtml(
+    __(
+        'New here? <a class="underline" href="%1">Create an account</a> to submit your case study.',
+        $escaper->escapeUrl($block->getData('url'))
+    ),
+    ['a']
+) ?>

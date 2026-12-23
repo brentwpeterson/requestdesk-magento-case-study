@@ -71,7 +71,13 @@ class StorefrontTest extends TestCase
         $session->method('isLoggedIn')->willReturn(false);
         $session->expects(self::once())->method('setBeforeAuthUrl')->with('https://example.com/form');
         $url = $this->createMock(\Magento\Framework\UrlInterface::class);
-        $url->method('getUrl')->with('casestudy/customer/edit', [])->willReturn('https://example.com/form');
+        $url->method('getUrl')->willReturnMap([
+            ['casestudy/customer/edit', [], 'https://example.com/form'],
+            ['customer/account/create', null, 'https://example.com/create'],
+        ]);
+        $messages = $this->createMock(\Magento\Framework\Message\ManagerInterface::class);
+        $messages->expects(self::once())->method('addComplexNoticeMessage')
+            ->with('caseStudyCreateAccountMessage', ['url' => 'https://example.com/create']);
         $redirect = $this->createMock(\Magento\Framework\Controller\Result\Redirect::class);
         $redirect->expects(self::once())->method('setPath')->with('customer/account/login');
         $results = $this->createMock(\Magento\Framework\Controller\ResultFactory::class);
@@ -81,7 +87,7 @@ class StorefrontTest extends TestCase
             $session,
             $this->createMock(\Magento\Framework\App\RequestInterface::class),
             $this->createMock(\RequestDesk\CaseStudy\Api\CaseStudyRepositoryInterface::class),
-            $this->createMock(\Magento\Framework\Message\ManagerInterface::class),
+            $messages,
             $url
         );
         self::assertSame($redirect, $controller->execute());
