@@ -71,7 +71,7 @@ class Delete extends Action
                 }
                 $this->helper->cacheMaintenance();
                 $this->messageManager->addSuccessMessage(
-                    __('The Qoliber CaseStudyManager has been deleted successfully')->render()
+                    __('The case study has been deleted.')->render()
                 );
 
                 return $this->_redirect('*/*/');
