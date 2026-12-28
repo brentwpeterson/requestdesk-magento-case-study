@@ -171,6 +171,9 @@
                 <button>Submit your case study</button>
                 <store/>
             </submit_cta>
+            <submission>
+                <store/>
+            </submission>
             <seo>
                 <meta_title>Case Studies</meta_title>
                 <meta_description/>

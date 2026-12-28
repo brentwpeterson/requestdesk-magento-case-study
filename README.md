@@ -10,6 +10,10 @@ Admins can assemble temporary notes locally or explicitly send the displayed wor
 
 In Content > Case Studies > Manage, select the store view and enter an existing Blog post ID or leave it blank to create a private draft. Approve for Blog links the post. A linked post is never rewritten by reapproval. Publish, schedule, edit the byline, set the featured image and assign the Case Studies category in Blog. A member edit returns a submission to review. Unpublishing an existing article is a separate Blog action. Removing a case study does not delete a Blog article.
 
+Members may sign in on a different website from the one that lists case studies. Set Stores > Configuration > General > Case Study Storefront > Member Submissions > Assign New Submissions To so their studies belong to the listing website. Empty keeps the website the form was posted from. A store view that does not exist stops the submission before anything is saved. The Magento Association value is versioned in app/etc/config.php, so the field is read-only in that admin.
+
+A search outage does not block a submission, an approval or a deletion. The failure is written to the log, and admins see a warning. Save the study again once search is available.
+
 ## Local rehearsal before release
 
 1. Use a disposable MA copy with outbound notifications captured. Snapshot database, media, store settings, module list, Composer files, redirects and index configuration. Inventory the three REST endpoints and all existing consumers. Do not run an intermediate upgrade with both old and new schemas absent.

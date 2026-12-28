@@ -173,7 +173,6 @@ $caseStudy = $block->getCaseStudy();
                       id="screenshots_list"
                       rows="6"
                       class="form-input w-full wysiwyg-editor"
-                      minlength="100"
                       required><?= $escaper->escapeHtml($caseStudy->getScreenshotsList()) ?></textarea>
             <p class="mt-1 text-sm text-blue-600">
                 <?= $escaper->escapeHtml(__('Please add URLs to pages you want us to screenshot in here. One URL per line, please.')) ?></p>

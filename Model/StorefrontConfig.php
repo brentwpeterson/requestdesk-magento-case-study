@@ -41,6 +41,9 @@ class StorefrontConfig
     private const XML_PATH_CTA_STORE = 'casestudy_publisher/submit_cta/store';
 
     /** @var string */
+    private const XML_PATH_SUBMISSION_STORE = 'casestudy_publisher/submission/store';
+
+    /** @var string */
     private const XML_PATH_META_TITLE = 'casestudy_publisher/seo/meta_title';
 
     /** @var string */
@@ -141,6 +144,19 @@ class StorefrontConfig
     public function getCtaStoreCode(): string
     {
         return trim((string) $this->scopeConfig->getValue(self::XML_PATH_CTA_STORE, ScopeInterface::SCOPE_STORE));
+    }
+
+    /**
+     * Get the code of the store view new member submissions belong to. Empty means the one they were posted from.
+     *
+     * @return string
+     */
+    public function getSubmissionStoreCode(): string
+    {
+        return trim((string) $this->scopeConfig->getValue(
+            self::XML_PATH_SUBMISSION_STORE,
+            ScopeInterface::SCOPE_STORE
+        ));
     }
 
     /**

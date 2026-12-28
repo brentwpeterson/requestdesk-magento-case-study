@@ -18,6 +18,7 @@ use Magento\Store\Model\StoreManagerInterface;
 use Psr\Log\LoggerInterface;
 use RequestDesk\CaseStudy\Api\CaseStudyRepositoryInterface;
 use RequestDesk\CaseStudy\Api\Data\CaseStudyInterface;
+use RequestDesk\CaseStudy\Model\StorefrontConfig;
 
 /**
  * Keeps the case study <-> store links in step with saves.
@@ -40,13 +41,15 @@ class PersistStoreAssignment
      * @param \Magento\Framework\App\State $appState
      * @param \Magento\Store\Model\StoreManagerInterface $storeManager
      * @param \Psr\Log\LoggerInterface $logger
+     * @param \RequestDesk\CaseStudy\Model\StorefrontConfig $config
      */
     public function __construct(
         private readonly StoreLink $storeLink,
         private readonly RequestInterface $request,
         private readonly State $appState,
         private readonly StoreManagerInterface $storeManager,
-        private readonly LoggerInterface $logger
+        private readonly LoggerInterface $logger,
+        private readonly StorefrontConfig $config
     ) {
     }
 
@@ -56,12 +59,17 @@ class PersistStoreAssignment
      * @param \RequestDesk\CaseStudy\Api\CaseStudyRepositoryInterface $subject
      * @param \RequestDesk\CaseStudy\Api\Data\CaseStudyInterface $caseStudy
      * @return array<int, \RequestDesk\CaseStudy\Api\Data\CaseStudyInterface>
+     * @throws \Magento\Framework\Exception\LocalizedException
      */
     public function beforeSave(
         CaseStudyRepositoryInterface $subject,
         CaseStudyInterface $caseStudy
     ): array {
         $this->pendingStoreIds = $this->resolveRequestedStoreIds($caseStudy);
+        if ($this->pendingStoreIds === null && !$caseStudy->getEntityId()) {
+            // Resolved before the save, so a wrong setting stops here instead of leaving a study without a website.
+            $this->pendingStoreIds = [$this->getSubmissionStoreId()];
+        }
 
         return [$caseStudy];
     }
@@ -87,10 +95,9 @@ class PersistStoreAssignment
 
         try {
             if ($storeIds === null) {
-                // Nothing explicit was submitted. A brand new case study is published to the store view it was
-                // posted from; an existing one keeps whatever it already had.
+                // Nothing explicit was submitted. An existing case study keeps whatever it already had.
                 if (!$this->storeLink->hasAssignments($entityId)) {
-                    $this->storeLink->saveStoreIds($entityId, [$this->getCurrentStoreId()]);
+                    $this->storeLink->saveStoreIds($entityId, [$this->getSubmissionStoreId()]);
                 }
 
                 return $result;
@@ -171,6 +178,35 @@ class PersistStoreAssignment
             return $this->appState->getAreaCode() === Area::AREA_ADMINHTML;
         } catch (LocalizedException $e) {
             return false;
+        }
+    }
+
+    /**
+     * Get the store view a member submission belongs to
+     *
+     * Members can sign in on a different website from the one that lists case studies, so the setting wins over
+     * the store view the form was posted from.
+     *
+     * @return int
+     * @throws \Magento\Framework\Exception\LocalizedException
+     */
+    private function getSubmissionStoreId(): int
+    {
+        $code = $this->config->getSubmissionStoreCode();
+        if ($code === '') {
+            return $this->getCurrentStoreId();
+        }
+
+        try {
+            return (int) $this->storeManager->getStore($code)->getId();
+        } catch (LocalizedException $e) {
+            $this->logger->critical(
+                sprintf('Case study submissions are set to go to store view "%s", which does not exist.', $code)
+            );
+            throw new LocalizedException(
+                __('Case study submissions are not available right now. Please contact us.'),
+                $e
+            );
         }
     }
 
