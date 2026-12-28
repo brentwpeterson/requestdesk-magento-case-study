@@ -13,19 +13,12 @@ use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
 use Magento\Framework\App\ResponseInterface;
 use Magento\Framework\View\Result\PageFactory;
+use RequestDesk\CaseStudy\Api\CaseStudyRepositoryInterface;
 use RequestDesk\CaseStudy\Helper\Data as CaseStudyManagerHelper;
-use RequestDesk\CaseStudy\Model\CaseStudy;
-use RequestDesk\CaseStudy\Model\CaseStudyFactory;
-use RequestDesk\CaseStudy\Model\ResourceModel\CaseStudy as CaseStudyResource;
 
 class Delete extends Action
 {
     public const ADMIN_RESOURCE = 'RequestDesk_CaseStudy::list';
-    /**
-     * @var \RequestDesk\CaseStudy\Model\CaseStudyFactory
-     */
-    protected CaseStudyFactory $CaseStudyFactory;
-
     /**
      * @var \Magento\Framework\View\Result\PageFactory
      */
@@ -37,29 +30,26 @@ class Delete extends Action
     protected CaseStudyManagerHelper $helper;
 
     /**
-     * @var \RequestDesk\CaseStudy\Model\ResourceModel\CaseStudy
+     * @var \RequestDesk\CaseStudy\Api\CaseStudyRepositoryInterface
      */
-    private CaseStudyResource $resource;
+    private CaseStudyRepositoryInterface $caseStudyRepository;
 
     /**
      * @param \Magento\Backend\App\Action\Context $context
      * @param \Magento\Framework\View\Result\PageFactory $resultPageFactory
-     * @param \RequestDesk\CaseStudy\Model\CaseStudyFactory $CaseStudyFactory
      * @param \RequestDesk\CaseStudy\Helper\Data $helper
-     * @param \RequestDesk\CaseStudy\Model\ResourceModel\CaseStudy $resource
+     * @param \RequestDesk\CaseStudy\Api\CaseStudyRepositoryInterface $caseStudyRepository
      */
     public function __construct(
         Context $context,
         PageFactory $resultPageFactory,
-        CaseStudyFactory $CaseStudyFactory,
         CaseStudyManagerHelper $helper,
-        CaseStudyResource $resource
+        CaseStudyRepositoryInterface $caseStudyRepository
     ) {
         parent::__construct($context);
         $this->resultPageFactory = $resultPageFactory;
-        $this->CaseStudyFactory = $CaseStudyFactory;
         $this->helper = $helper;
-        $this->resource = $resource;
+        $this->caseStudyRepository = $caseStudyRepository;
     }
 
     /**
@@ -73,12 +63,12 @@ class Delete extends Action
 
         if ($entityId) {
             try {
-                /** @var CaseStudy $CaseStudyModel */
-                $CaseStudyModel = $this->CaseStudyFactory->create();
-                $this->resource->load($CaseStudyModel, $entityId);
-                $CaseStudyCopy = clone $CaseStudyModel;
-                $this->resource->delete($CaseStudyModel);
-                $this->helper->deleteImage($CaseStudyCopy->getImage());
+                // Through the repository, so the search entry is removed too.
+                $caseStudy = $this->caseStudyRepository->getById((int) $entityId);
+                $this->caseStudyRepository->delete($caseStudy);
+                if ($caseStudy->getImage()) {
+                    $this->helper->deleteImage($caseStudy->getImage());
+                }
                 $this->helper->cacheMaintenance();
                 $this->messageManager->addSuccessMessage(
                     __('The Qoliber CaseStudyManager has been deleted successfully')->render()

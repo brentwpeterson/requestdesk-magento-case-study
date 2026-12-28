@@ -40,6 +40,12 @@ class OpenSearchClient
     /** @var string */
     private const CONFIG_PATH_USE_HTTPS = 'qoliber_casestudy/opensearch/use_https';
 
+    /** @var int Seconds. A member submission waits on this when search is down. */
+    private const CONNECT_TIMEOUT = 2;
+
+    /** @var int Seconds */
+    private const REQUEST_TIMEOUT = 10;
+
     /** @var \OpenSearch\Client|null  */
     private ?Client $client = null;
 
@@ -73,7 +79,12 @@ class OpenSearchClient
                 )
             ];
 
-            $clientBuilder = ClientBuilder::create()->setHosts($hosts);
+            $clientBuilder = ClientBuilder::create()
+                ->setHosts($hosts)
+                ->setConnectionParams(['client' => [
+                    'connect_timeout' => self::CONNECT_TIMEOUT,
+                    'timeout' => self::REQUEST_TIMEOUT,
+                ]]);
 
             if ($this->scopeConfig->isSetFlag(self::CONFIG_PATH_ENABLE_AUTH)) {
                 $clientBuilder->setBasicAuthentication(
