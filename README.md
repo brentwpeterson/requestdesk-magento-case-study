@@ -1,6 +1,15 @@
 # RequestDesk Case Study
 
-This Magento 2 Composer package requires RequestDesk Blog 1.14.7 or later in the 1.x series. The module replaces Qoliber_CaseStudyManager and MagentoAssociation_CaseStudyPublisher together. It adapts the two modules from the Magento Association membership repository at a748ad7. Original attribution and the bundled OSL-3.0 text are retained. Confirm the original Manager licensing before distribution because its composer.json specifies MIT and its LICENSE contains OSL-3.0.
+This Magento 2 Composer package requires RequestDesk Blog 1.14.7 or later in the 1.x series. The module replaces Qoliber_CaseStudyManager and MagentoAssociation_CaseStudyPublisher together.
+
+## Credits and license
+
+This is a modified version of two earlier modules, combined and changed by RequestDesk from December 2026 on:
+
+- **Qoliber_CaseStudyManager** by Jakub Winkler and [Qoliber](https://qoliber.com). Its composer.json names MIT and its LICENSE file holds the OSL-3.0 text.
+- **MagentoAssociation_CaseStudyPublisher** by the Magento Association, OSL-3.0.
+
+The original notices stay in the source files. This package is released under the Open Software License 3.0. See [LICENSE](LICENSE).
 
 ## Editorial flow
 
@@ -26,7 +35,7 @@ Set Stores > Configuration > General > Case Study Storefront > Member Submission
 1. Use a disposable MA copy with outbound notifications captured. Snapshot database, media, store settings, module list, Composer files, redirects and index configuration. Inventory the three REST endpoints and all existing consumers. Do not run an intermediate upgrade with both old and new schemas absent.
 2. Package this directory through Composer. The test project must require requestdesk/magento-case-study and requestdesk/magento-blog. Disable the two old modules and enable RequestDesk_CaseStudy in the same release before setup:upgrade. Do not enable old and new routes together. Run setup:upgrade, setup:di:compile, static content deployment and cache clean. Compare role permissions after the ACL namespace change. Check the nginx rule for /case-studies before testing routes.
 3. The original entity and store-link tables remain in place. Compare counts, UUIDs, owners, media, active flags and scopes with the snapshot. Run bin/magento requestdesk:case-study:match for a read-only inventory. Review exact slug candidates and manually match changed URLs. Pass --map=STUDY_ID:POST_ID for an existing article or --map=STUDY_ID:draft to prepare a draft. Repeat --map as needed. Preview first. Only --apply writes. Re-run to verify idempotency. Never cut over with unmatched active records or drafts replacing live articles.
-4. Verify both desktop and mobile. Test member ownership, saved answers, submission email, admin permissions, store isolation, the Blog publication lifecycle, OpenSearch, API payloads, feed, filters, pagination, canonical URLs and individual legacy redirects. Confirm no membership CTA. Reconcile by store and test every old URL. Get Brent's acceptance before push or deployment.
+4. Verify both desktop and mobile. Test member ownership, saved answers, submission email, admin permissions, store isolation, the Blog publication lifecycle, OpenSearch, API payloads, feed, filters, pagination, canonical URLs and individual legacy redirects. Confirm no membership CTA. Reconcile by store and test every old URL. Get the site owner's acceptance before push or deployment.
 5. For rollback, freeze writes and preserve new links, worksheets, posts, submissions and uploads. Restore the paired database, media, module settings, prior code, routing and Composer snapshot in the rehearsal environment. Rebuild indexes and caches. Reconcile intervening changes and verify old links before resuming writes.
 
 ## Checks
