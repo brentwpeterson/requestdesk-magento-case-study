@@ -207,11 +207,18 @@
             </group>
             <group id="submission" translate="label" sortOrder="17" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>Member Submissions</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="5" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Allow Member Submissions</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>No removes the public form, the invitation and My Case Studies. Staff can still add case studies in the admin.</comment>
+                </field>
                 <field id="store" translate="label comment" type="select" sortOrder="10" showInDefault="1"
                        showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Assign New Submissions To</label>
                     <source_model>RequestDesk\CaseStudy\Model\Config\Source\SubmitStore</source_model>
                     <comment>Choose the website that lists case studies, when members sign in on another one.</comment>
+                    <depends><field id="enabled">1</field></depends>
                 </field>
             </group>
             <group id="seo" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">

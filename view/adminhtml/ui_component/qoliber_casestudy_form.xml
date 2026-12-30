@@ -120,12 +120,10 @@
             </argument>
             <settings>
                 <elementTmpl>ui/grid/filters/elements/ui-select</elementTmpl>
-                <label translate="true">Customer</label>
+                <label translate="true">Member</label>
+                <notice translate="true">Leave empty for a case study added by staff.</notice>
                 <dataScope>customer_id</dataScope>
                 <componentType>field</componentType>
-                <validation>
-                    <rule name="required-entry" xsi:type="boolean">true</rule>
-                </validation>
             </settings>
             <formElements>
                 <select>

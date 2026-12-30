@@ -4,7 +4,8 @@
     <body>
         <referenceBlock name="customer_account_navigation">
             <block class="Magento\Framework\View\Element\Html\Link\Current"
-                   name="customer-account-navigation-casestudy-manage">
+                   name="customer-account-navigation-casestudy-manage"
+                   ifconfig="casestudy_publisher/submission/enabled">
                 <arguments>
                     <argument name="path" xsi:type="string">casestudy/manage</argument>
                     <argument name="label" xsi:type="string">My Case Studies</argument>

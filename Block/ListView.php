@@ -105,13 +105,17 @@ class ListView extends Template
     }
 
     /**
-     * Get the invitation's button label
+     * Get the invitation's button label. Empty hides the invitation.
+     *
+     * The form can live on another website, so the switch is read for the website that hosts it.
      *
      * @return string
      */
     public function getCtaButton(): string
     {
-        return $this->config->getCtaButton();
+        return $this->config->isSubmissionEnabled($this->config->getCtaStoreCode() ?: null)
+            ? $this->config->getCtaButton()
+            : '';
     }
 
     /**

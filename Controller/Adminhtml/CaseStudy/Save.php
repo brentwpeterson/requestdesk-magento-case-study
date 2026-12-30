@@ -86,6 +86,10 @@ class Save extends Action implements \Magento\Framework\App\Action\HttpPostActio
                 $this->messageManager->addErrorMessage(__('Enter a valid Blog post ID.'));
                 return $resultRedirect->setPath('*/*/edit', ['entity_id' => $id]);
             }
+            if (empty($data['customer_id'])) {
+                // Added by staff. An existing member study keeps its owner.
+                unset($data['customer_id']);
+            }
             unset($data['uuid']);
             $caseStudyModel->addData($data); // @phpstan-ignore-line
 

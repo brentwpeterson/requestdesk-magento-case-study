@@ -39,7 +39,7 @@
             </opensearch>
             <settings>
                 <enabled>1</enabled>
-                <marketing_team_email>marketing@magentoassociation.org</marketing_team_email>
+                <marketing_team_email/>
                 <email_template>qoliber_casestudy_settings_email_template</email_template>
                 <magento_versions><![CDATA[{
                     "_1741975987855_855":{"type":"Magento Open Source"},
@@ -172,6 +172,7 @@
                 <store/>
             </submit_cta>
             <submission>
+                <enabled>0</enabled>
                 <store/>
             </submission>
             <seo>

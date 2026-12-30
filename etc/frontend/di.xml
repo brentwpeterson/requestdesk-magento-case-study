@@ -33,4 +33,22 @@
             </argument>
         </arguments>
     </type>
+
+    <!-- Member submission addresses exist only where Allow Member Submissions is on -->
+    <type name="RequestDesk\CaseStudy\Controller\Customer\Edit">
+        <plugin name="requestdesk_casestudy_require_submissions"
+                type="RequestDesk\CaseStudy\Plugin\RequireSubmissionsEnabled"/>
+    </type>
+    <type name="RequestDesk\CaseStudy\Controller\Customer\EditPost">
+        <plugin name="requestdesk_casestudy_require_submissions"
+                type="RequestDesk\CaseStudy\Plugin\RequireSubmissionsEnabled"/>
+    </type>
+    <type name="RequestDesk\CaseStudy\Controller\Customer\Autosave">
+        <plugin name="requestdesk_casestudy_require_submissions"
+                type="RequestDesk\CaseStudy\Plugin\RequireSubmissionsEnabled"/>
+    </type>
+    <type name="RequestDesk\CaseStudy\Controller\Manage\Index">
+        <plugin name="requestdesk_casestudy_require_submissions"
+                type="RequestDesk\CaseStudy\Plugin\RequireSubmissionsEnabled"/>
+    </type>
 </config>
