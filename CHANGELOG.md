@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (unreleased)
+## 1.1.0 - 2026-12-30
 
 - New setting **Allow Member Submissions**, per website and store view, under Stores > Configuration > Case Study Storefront > Member Submissions. **It ships off.** When it is off, the submission form, autosave and My Case Studies addresses return a 404, and the invitation and account link are gone. The directory and the admin keep working.
 - Staff can add a case study without choosing a member account.
