@@ -46,7 +46,7 @@ class Edit extends Action
         /** @var string $title */
         $title = ($this->getRequest()->getParam('entity_id')) ?
             __('Edit Case Study (ID: ' . $this->getRequest()->getParam('entity_id') . ')')->render() :
-            __('Add a new Qoliber CaseStudyManager')->render();
+            __('Add a Case Study')->render();
         $resultPage->getConfig()->getTitle()->prepend($title);
 
         return $resultPage;

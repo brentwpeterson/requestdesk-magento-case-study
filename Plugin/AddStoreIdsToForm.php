@@ -43,7 +43,11 @@ class AddStoreIdsToForm
             $answers = $this->worksheet->read((int) ($item['customer_id'] ?? 0), (int) $entityId);
             $result[$entityId]['permissions'] = $answers['permissions'] ?? '';
             $result[$entityId]['post_id'] = $this->article->linkedId((int) $entityId) ?: null;
-            $result[$entityId][PersistStoreAssignment::FIELD] = $this->storeLink->getStoreIds((int) $entityId);
+            // The form compares by type and its option values are strings, so integers would show nothing selected.
+            $result[$entityId][PersistStoreAssignment::FIELD] = array_map(
+                'strval',
+                $this->storeLink->getStoreIds((int) $entityId)
+            );
         }
 
         return $result;

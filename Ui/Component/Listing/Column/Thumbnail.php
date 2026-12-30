@@ -16,6 +16,7 @@ use Magento\Framework\View\Element\UiComponent\ContextInterface;
 use Magento\Store\Model\StoreManagerInterface;
 use Magento\Ui\Component\Listing\Columns\Column;
 use Magento\Framework\Exception\NoSuchEntityException;
+use RequestDesk\CaseStudy\Controller\Adminhtml\CaseStudy\Upload;
 
 class Thumbnail extends Column
 {
@@ -54,11 +55,11 @@ class Thumbnail extends Column
 
             foreach ($dataSource['data']['items'] as & $item) {
                 $url = '';
-                if ($item[$fieldName] != '') {
+                if (!empty($item[$fieldName])) {
                     try {
                         $url = $this->storeManager->getStore()->getBaseUrl(
                             UrlInterface::URL_TYPE_MEDIA
-                        ) . 'qoliber_portfolio/' . $item[$fieldName];
+                        ) . Upload::CASESTUDY_DIRECTORY . '/' . $item[$fieldName];
                     } catch (NoSuchEntityException $e) {
                         $this->logger->debug($e->getMessage());
                     }
