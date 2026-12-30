@@ -13,7 +13,8 @@
     <table name="qoliber_casestudy_entity">
         <column xsi:type="smallint" name="entity_id" comment="Entity ID" nullable="false"
                 unsigned="true" identity="true"/>
-        <column xsi:type="int" name="customer_id" nullable="false" unsigned="true" comment="Customer ID"/>
+        <column xsi:type="int" name="customer_id" nullable="true" unsigned="true"
+                comment="Customer ID. Empty for a case study added by staff"/>
         <column xsi:type="varchar" name="uuid" nullable="true" length="36" comment="UUID"/>
         <column xsi:type="smallint" name="position" comment="Position" nullable="false" default="1"/>
         <column xsi:type="smallint" name="is_active" comment="Is Active" nullable="false"/>

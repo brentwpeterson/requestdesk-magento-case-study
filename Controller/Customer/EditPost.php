@@ -23,6 +23,7 @@ use Magento\Framework\Message\ManagerInterface;
 use Magento\Framework\Url;
 use RequestDesk\CaseStudy\Api\CaseStudyRepositoryInterface;
 use RequestDesk\CaseStudy\Model\CaseStudyFactory;
+use RequestDesk\CaseStudy\Model\ImageUploadCheck;
 
 class EditPost implements HttpPostActionInterface
 {
@@ -38,6 +39,7 @@ class EditPost implements HttpPostActionInterface
      * @param \Magento\Framework\Filesystem $filesystem
      * @param \Magento\Framework\App\RequestInterface $request
      * @param \Magento\Customer\Model\Session $customerSession
+     * @param \RequestDesk\CaseStudy\Model\ImageUploadCheck $imageCheck
      */
     public function __construct(
         private readonly \RequestDesk\CaseStudy\Model\Worksheet $worksheet,
@@ -50,6 +52,7 @@ class EditPost implements HttpPostActionInterface
         private readonly Filesystem $filesystem,
         private readonly RequestInterface $request,
         private readonly Session $customerSession,
+        private readonly ImageUploadCheck $imageCheck,
     ) {
     }
 
@@ -130,6 +133,7 @@ class EditPost implements HttpPostActionInterface
         if (isset($image) && $image['error'] !== UPLOAD_ERR_NO_FILE) {
             $uploader = $this->uploaderFactory->create(['fileId' => 'image']);
             $uploader->setAllowedExtensions(['jpg', 'jpeg', 'png', 'webp']);
+            $this->imageCheck->attach($uploader);
             $uploader->setAllowRenameFiles(true);
             $uploader->setFilesDispersion(false);
 

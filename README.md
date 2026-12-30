@@ -23,6 +23,13 @@ Members may sign in on a different website from the one that lists case studies.
 
 A search outage does not block a submission, an approval or a deletion. The failure is written to the log, and admins see a warning. Save the study again once search is available.
 
+## Turning member submissions on or off
+
+Set Stores > Configuration > General > Case Study Storefront > Member Submissions > **Allow Member Submissions**. It is off by default and can differ per website. Off means staff add every case study in Content > Case Studies > Manage, leaving Member empty. From the command line:
+
+    bin/magento config:set casestudy_publisher/submission/enabled 1
+    bin/magento cache:flush
+
 ## Local rehearsal before release
 
 1. Use a disposable MA copy with outbound notifications captured. Snapshot database, media, store settings, module list, Composer files, redirects and index configuration. Inventory the three REST endpoints and all existing consumers. Do not run an intermediate upgrade with both old and new schemas absent.

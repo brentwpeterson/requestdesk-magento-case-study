@@ -15,6 +15,7 @@ use Magento\Framework\App\Filesystem\DirectoryList;
 use Magento\MediaStorage\Model\File\UploaderFactory;
 use Magento\Backend\App\Action;
 use RequestDesk\CaseStudy\Helper\Data as CaseStudyManagerHelper;
+use RequestDesk\CaseStudy\Model\ImageUploadCheck;
 
 class Upload extends Action
 {
@@ -49,12 +50,14 @@ class Upload extends Action
      * @param \Magento\MediaStorage\Model\File\UploaderFactory $fileUploaderFactory
      * @param \Magento\Framework\App\Filesystem\DirectoryList $directory_list
      * @param \RequestDesk\CaseStudy\Helper\Data $helper
+     * @param \RequestDesk\CaseStudy\Model\ImageUploadCheck $imageCheck
      */
     public function __construct(
         Action\Context $context,
         UploaderFactory $fileUploaderFactory,
         DirectoryList $directory_list,
-        CaseStudyManagerHelper $helper
+        CaseStudyManagerHelper $helper,
+        private readonly ImageUploadCheck $imageCheck
     ) {
         $this->fileUploaderFactory = $fileUploaderFactory;
         $this->directoryList = $directory_list;
@@ -77,7 +80,8 @@ class Upload extends Action
             $uploader->setFilesDispersion(false);
             $uploader->setFilenamesCaseSensitivity(false);
             $uploader->setAllowRenameFiles(true);
-            $uploader->setAllowedExtensions(['jpg', 'jpeg', 'gif', 'png', 'svg']);
+            $uploader->setAllowedExtensions(['jpg', 'jpeg', 'gif', 'png', 'webp']);
+            $this->imageCheck->attach($uploader);
             $path = $this->directoryList->getPath('media') . DIRECTORY_SEPARATOR . self::CASESTUDY_DIRECTORY;
             $result = $uploader->save($path);
             $result['url'] = $this->helper->getImageUrl($result['file']);

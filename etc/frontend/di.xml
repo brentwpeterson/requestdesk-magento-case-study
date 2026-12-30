@@ -33,4 +33,34 @@
             </argument>
         </arguments>
     </type>
+
+    <!-- Member submission addresses exist only where Allow Member Submissions is on -->
+    <type name="RequestDesk\CaseStudy\Controller\Customer\Edit">
+        <plugin name="requestdesk_casestudy_require_submissions"
+                type="RequestDesk\CaseStudy\Plugin\RequireSubmissionsEnabled"/>
+    </type>
+    <type name="RequestDesk\CaseStudy\Controller\Customer\EditPost">
+        <plugin name="requestdesk_casestudy_require_submissions"
+                type="RequestDesk\CaseStudy\Plugin\RequireSubmissionsEnabled"/>
+    </type>
+    <type name="RequestDesk\CaseStudy\Controller\Customer\Autosave">
+        <plugin name="requestdesk_casestudy_require_submissions"
+                type="RequestDesk\CaseStudy\Plugin\RequireSubmissionsEnabled"/>
+    </type>
+    <type name="RequestDesk\CaseStudy\Controller\Manage\Index">
+        <plugin name="requestdesk_casestudy_require_submissions"
+                type="RequestDesk\CaseStudy\Plugin\RequireSubmissionsEnabled"/>
+    </type>
+
+    <!-- Adds this module's templates to the Hyva style build. Ignored when Hyva is not installed. -->
+    <type name="Hyva\CompatModuleFallback\Model\CompatModuleRegistry">
+        <arguments>
+            <argument name="compatModules" xsi:type="array">
+                <item name="requestdesk-case-study-hyva-compatibility" xsi:type="array">
+                    <item name="original_module" xsi:type="string">RequestDesk_CaseStudy</item>
+                    <item name="compat_module" xsi:type="string">RequestDesk_CaseStudy</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
 </config>

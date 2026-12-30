@@ -41,6 +41,9 @@ class StorefrontConfig
     private const XML_PATH_CTA_STORE = 'casestudy_publisher/submit_cta/store';
 
     /** @var string */
+    private const XML_PATH_SUBMISSION_ENABLED = 'casestudy_publisher/submission/enabled';
+
+    /** @var string */
     private const XML_PATH_SUBMISSION_STORE = 'casestudy_publisher/submission/store';
 
     /** @var string */
@@ -144,6 +147,21 @@ class StorefrontConfig
     public function getCtaStoreCode(): string
     {
         return trim((string) $this->scopeConfig->getValue(self::XML_PATH_CTA_STORE, ScopeInterface::SCOPE_STORE));
+    }
+
+    /**
+     * Check whether members may submit case studies
+     *
+     * @param string|null $storeCode Store view that hosts the form. Null means the current one.
+     * @return bool
+     */
+    public function isSubmissionEnabled(?string $storeCode = null): bool
+    {
+        return $this->scopeConfig->isSetFlag(
+            self::XML_PATH_SUBMISSION_ENABLED,
+            ScopeInterface::SCOPE_STORE,
+            $storeCode
+        );
     }
 
     /**

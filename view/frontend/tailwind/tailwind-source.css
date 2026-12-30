@@ -1,0 +1,3 @@
+/* Tailwind v4 Hyva themes (1.4 and later). Picked up after `bin/magento hyva:config:generate`. */
+@source "../templates/**/*.phtml";
+@source "../layout/*.xml";
